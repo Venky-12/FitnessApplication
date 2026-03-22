@@ -1,0 +1,36 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/fitnessrecommendation
+      database: fitnessrecommendation
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    hostname: 127.0.0.1
+    instance-id: ${spring.application.name}:${server.port}
+
+
+rabbitmq:
+  queue:
+    name: activity.queue
+
+
+GEMINI:
+  API:
+    URL: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+    KEY: AIzaSyC4ENlP7IJ9yylXxSc6bJ55MnyQbG5ovz8
+
+
+server:
+   port: 8083

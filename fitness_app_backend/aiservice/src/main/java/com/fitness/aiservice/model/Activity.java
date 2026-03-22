@@ -1,0 +1,169 @@
+package com.fitness.aiservice.model;
+
+
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.LocalDateTime;
+import java.util.Map;
+
+public class  Activity {
+
+    @Id
+    private String id;
+    private String userId;
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    private String type;
+    private Integer duration;
+    private Integer caloriesBurned;
+    private LocalDateTime startTime;
+
+
+    @Field("metrics")
+    private Map<String, Object> additionalMetrics;
+
+    @CreatedDate
+    private LocalDateTime createdAt;
+
+    @LastModifiedDate
+    private LocalDateTime updateAt;
+
+    // No-args constructor
+    public Activity() {
+    }
+
+    // All-args constructor
+    public Activity(String id, String userId, Integer duration,
+                    Integer caloriesBurned, LocalDateTime startTime,
+                    Map<String, Object> additionalMetrics,
+                    LocalDateTime createdAt, LocalDateTime updateAt,String type) {
+        this.id = id;
+        this.userId = userId;
+        this.duration = duration;
+        this.caloriesBurned = caloriesBurned;
+        this.startTime = startTime;
+        this.additionalMetrics = additionalMetrics;
+        this.createdAt = createdAt;
+        this.updateAt = updateAt;
+        this.type = type;
+    }
+
+    // Getters and Setters
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+
+    public String getUserId() { return userId; }
+    public void setUserId(String userId) { this.userId = userId; }
+
+
+    public Integer getDuration() { return duration; }
+    public void setDuration(Integer duration) { this.duration = duration; }
+
+    public Integer getCaloriesBurned() { return caloriesBurned; }
+    public void setCaloriesBurned(Integer caloriesBurned) { this.caloriesBurned = caloriesBurned; }
+
+    public LocalDateTime getStartTime() { return startTime; }
+    public void setStartTime(LocalDateTime startTime) { this.startTime = startTime; }
+
+    public Map<String, Object> getAdditionalMetrics() { return additionalMetrics; }
+    public void setAdditionalMetrics(Map<String, Object> additionalMetrics) {
+        this.additionalMetrics = additionalMetrics;
+    }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public LocalDateTime getUpdateAt() { return updateAt; }
+    public void setUpdateAt(LocalDateTime updateAt) { this.updateAt = updateAt; }
+
+    // --------- MANUAL BUILDER ---------
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String id;
+        private String userId;
+        private Integer duration;
+        private Integer caloriesBurned;
+        private LocalDateTime startTime;
+        private Map<String, Object> additionalMetrics;
+        private LocalDateTime createdAt;
+        private LocalDateTime updateAt;
+        private String type;
+
+        public Builder id(String id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder userId(String userId) {
+            this.userId = userId;
+            return this;
+        }
+
+
+
+        public Builder duration(Integer duration) {
+            this.duration = duration;
+            return this;
+        }
+
+        public Builder caloriesBurned(Integer caloriesBurned) {
+            this.caloriesBurned = caloriesBurned;
+            return this;
+        }
+
+        public Builder startTime(LocalDateTime startTime) {
+            this.startTime = startTime;
+            return this;
+        }
+
+        public Builder additionalMetrics(Map<String, Object> additionalMetrics) {
+            this.additionalMetrics = additionalMetrics;
+            return this;
+        }
+
+        public Builder createdAt(LocalDateTime createdAt) {
+            this.createdAt = createdAt;
+            return this;
+        }
+
+        public Builder updateAt(LocalDateTime updateAt) {
+            this.updateAt = updateAt;
+            return this;
+        }
+
+        public Builder type(String type) {
+            this.type = type;
+            return this;
+        }
+
+        public Activity build() {
+            return new Activity(
+                    id,
+                    userId,
+                    duration,
+                    caloriesBurned,
+                    startTime,
+                    additionalMetrics,
+                    createdAt,
+                    updateAt,
+                    type
+            );
+        }
+    }
+}
